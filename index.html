@@ -93,7 +93,7 @@ body.dark .card,body.dark nav{border-color:#ffffff24;box-shadow:0 12px 32px #000
 <script>
 const MOODS=[['Great','#e0559a'],['Good','#f4a6c8'],['Okay','#ab9ae0'],['Low','#7fb2ee'],['Rough','#2f5fb3']];
 const list=a=>a.map((n,i)=>({id:'s'+i,n,p:0,d:false}));
-let D={main:{name:'Ayushi Roully',word:'Entrepreneur',goals:list(['Launch app','Get abs','Travel']),habits:list(['Leetcode','Workout with 10k steps','Content creation everyday','Water intake - 4 liters']),todos:[]}};
+let D={main:{name:'Your name',word:'word of the year',goals:list(['Launch app','Get abs','Travel']),habits:list(['Workout with 10k steps','Water intake - 4 liters']),todos:[]}};
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const at=s=>new Date(s+'T12:00');
 const fmt=(s,o={weekday:'long',day:'numeric',month:'long',year:'numeric'})=>at(s).toLocaleDateString('en-GB',o);
