@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ayushi’s 2027 planner</title>
+<meta name="claude:search" content="A 2027 life planner with a daily page for to-dos, habits, mood and journal, goal progress cards, a month calendar and a year of mood dots. Pink to burgundy gradient with frosted glass cards.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Manrope:wght@400;600&family=Doto:wght@800&display=swap" rel="stylesheet">
+<style>
+:root{--a:#fbd3e6;--b:#cfe3fb;--card:#ffffffc7;--ink:#2a2340;--mut:#645d7c;--line:#2a234022;--pink:#c73b82;--blue:#3b6fc7;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--a:#3d1a30;--b:#162b47;--card:#1d1830cc;--ink:#f4eefb;--mut:#b9b1d0;--line:#f4eefb26;--pink:#f27ab4;--blue:#82aef5;color-scheme:dark}}
+:root[data-theme=dark]{--a:#3d1a30;--b:#162b47;--card:#1d1830cc;--ink:#f4eefb;--mut:#b9b1d0;--line:#f4eefb26;--pink:#f27ab4;--blue:#82aef5;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+body{font:16px/1.5 Figtree,system-ui,sans-serif;color:var(--ink);background:linear-gradient(145deg,var(--a),var(--b)) fixed var(--a);min-height:100vh}
+h1,h2,h3,.big{font-family:Fraunces,Georgia,serif;line-height:1.15;overflow-wrap:anywhere}
+h1{font-size:2rem}h2{font-size:1.2rem;margin-bottom:10px}
+nav{position:fixed;top:0;bottom:0;left:0;width:200px;padding:calc(24px + env(safe-area-inset-top,0px)) 14px;background:var(--card);backdrop-filter:blur(14px);z-index:3}
+nav button{display:block;width:100%;text-align:left;margin-bottom:6px}
+main{margin-left:200px;padding:24px;max-width:960px}
+#menu{display:none}
+@media(max-width:700px){nav{transform:translateX(-101%)}nav.open{transform:none;box-shadow:0 0 40px #0006}main{margin:0;padding:16px}#menu{display:inline-block;margin-bottom:14px}}
+.card{background:var(--card);border-radius:22px;padding:18px;margin-top:16px}
+.grid{display:grid;gap:0 16px;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));align-items:start}
+button,input,textarea{font:inherit;color:inherit}
+button{border:0;border-radius:12px;background:var(--line);padding:8px 14px;cursor:pointer;min-height:40px}
+button.on{background:var(--pink);color:var(--card);font-weight:600}
+input[type=text],textarea{width:100%;min-width:0;background:transparent;border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+textarea{min-height:110px;resize:vertical}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--pink);flex:none}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.row{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.done{text-decoration:line-through;color:var(--mut)}
+.mut{color:var(--mut)}
+.moods{display:flex;gap:6px}.moods button{flex:1;padding:8px 0;font-size:.8rem}
+.moods i,.dot{display:block;border-radius:50%}.moods i{width:22px;height:22px;margin:0 auto 4px}
+.moods button.on{background:var(--line);color:var(--ink);outline:2px solid var(--ink)}
+.bar{height:14px;border-radius:9px;background:var(--line);overflow:hidden;margin:12px 0}
+.bar div{height:100%;background:linear-gradient(90deg,var(--pink),var(--blue))}
+.big{font-size:5rem;font-weight:700;color:var(--pink)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal button{min-height:58px;padding:3px;display:flex;flex-direction:column;align-items:stretch;overflow:hidden}
+.cal button.on{background:var(--blue)}
+.cal small{font-size:.65rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.yr{display:grid;grid-template-columns:30px repeat(31,minmax(0,1fr));gap:2px;align-items:center;margin-bottom:4px;font-size:.75rem}
+.dot{aspect-ratio:1;width:100%;min-height:0;padding:0;background:var(--line)}
+:root:root:root{--a:#c5386f;--b:#4a0a22;--card:#ffffff1f;--ink:#fff;--mut:#ffe3ee;--line:#ffffff33;--pink:#ffb3d1;--blue:#fff;color-scheme:dark}
+body{font-family:Manrope,system-ui,sans-serif;background:linear-gradient(160deg,var(--a),var(--b)) fixed var(--b)}
+.card,nav{background:var(--card);border:1px solid #ffffff55;box-shadow:0 12px 32px #2a001455;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+button.on,.cal button.on{background:#fff;color:#5c0f2e}
+.moods button.on{background:#ffffff40;color:#fff}
+::placeholder{color:#ffe3eeb0}
+.big,.num{font-family:Doto,monospace;font-weight:800}
+.num{font-size:1.7rem}
+.word{font:700 2rem Fraunces,Georgia,serif}
+.fade .card{animation:fade .45s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+.pop{animation:pop .4s}
+@keyframes pop{40%{transform:scale(1.45)}70%{transform:scale(.9)}}
+.bit{position:fixed;top:-12px;width:8px;height:13px;z-index:9;pointer-events:none;animation:fall 2.4s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+@media(prefers-reduced-motion:reduce){.fade .card,.pop{animation:none}.bit{display:none}}
+.glass{display:flex;align-items:flex-end;width:90px;height:130px;margin:0 auto 8px;padding:0;overflow:hidden;background:#ffffff1a;border:3px solid #fff;border-top:0;border-radius:4px 4px 24px 24px}
+.glass span{width:100%;background:#8fd0ff;transition:height .35s}
+.lid{width:110px;height:16px;margin:0 auto;border-radius:6px;background:#ffb3d1}
+.jar{display:flex;align-items:flex-end;width:160px;height:190px;margin:0 auto 10px;overflow:hidden;border:3px solid #fff;border-radius:28px 28px 36px 36px;background:#ffffff1a}
+.jar span{width:100%;background:linear-gradient(#ffe08a,#f0a93c);transition:height .5s}
+#board{position:relative;height:max(560px,80vh);overflow:hidden}
+#board figure{position:absolute;margin:0;padding:6px;border-radius:14px;background:#ffffff2e}
+#board img{display:block;width:100%;border-radius:10px;touch-action:none;cursor:grab}
+#board figure div{display:flex;gap:3px}#board figure button{flex:1;padding:4px 0;min-width:0}
+#board figure input{margin:4px 0;padding:4px 6px;font-size:.8rem}
+.pick{display:block}.pick input{display:block;margin-top:6px;max-width:100%}
+.bloom{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.bloom svg{width:150px;height:150px;animation:sway 4s ease-in-out infinite}
+.bloom div{flex:1;min-width:170px}
+@keyframes sway{50%{transform:rotate(10deg) scale(1.05)}}
+@media(prefers-reduced-motion:reduce){.bloom svg{animation:none}}
+body.pastel{--a:#ffd9e8;--b:#d9e4ff;--card:#ffffff99;--ink:#46304f;--mut:#6d5878;--line:#46304f26;--pink:#c04f86;--blue:#5a6fc0;color:var(--ink);color-scheme:light;background:linear-gradient(160deg,#ffd9e8,#eadcff 50%,#d5f2e8) fixed #eadcff}
+.pastel .card:nth-of-type(1){background:#fff5d6cc}
+.pastel .grid .card:nth-of-type(1){background:#ffe1ecd9}
+.pastel .grid .card:nth-of-type(2){background:#ddf4e6d9}
+.pastel .grid .card:nth-of-type(3){background:#ece3ffd9}
+.pastel .grid .card:nth-of-type(4){background:#dcefffd9}
+.pastel .grid .card:nth-of-type(5){background:#ffeadbd9}
+.pastel button.on{background:#e3d2ff;color:#46304f}
+.pastel .moods button.on{background:#fff;color:#46304f}
+.pastel ::placeholder{color:#6d5878b0}
+.pastel .glass{border-color:#6f93c9;background:#ffffffb0}
+.pastel .bloom ellipse[fill="#ffffff26"]{fill:#fff}
+body.dark{--a:#1f0d1a;--b:#0d0a14;--card:#ffffff12}
+body.dark .card,body.dark nav{border-color:#ffffff24;box-shadow:0 12px 32px #0008}
+</style></head><body>
+<nav id="nav"></nav>
+<main><button id="menu">☰ Menu</button><div id="note" class="mut" role="status">Loading your planner…</div><div id="page"></div></main>
+<script>
+const MOODS=[['Great','#e0559a'],['Good','#f4a6c8'],['Okay','#ab9ae0'],['Low','#7fb2ee'],['Rough','#2f5fb3']];
+const list=a=>a.map((n,i)=>({id:'s'+i,n,p:0,d:false}));
+let D={main:{name:'Ayushi Roully',word:'Entrepreneur',goals:list(['Launch app','Get abs','Travel']),habits:list(['Leetcode','Workout with 10k steps','Content creation everyday','Water intake - 4 liters']),todos:[]}};
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const at=s=>new Date(s+'T12:00');
+const fmt=(s,o={weekday:'long',day:'numeric',month:'long',year:'numeric'})=>at(s).toLocaleDateString('en-GB',o);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+const $=id=>document.getElementById(id);
+let now=iso(new Date());
+function tick(){const t=iso(new Date());if(t===now)return;if(day===now)day=t;now=t;draw()}
+setInterval(tick,30000);document.addEventListener('visibilitychange',tick);
+let view='Today',day=now,sel=null,month=now<'2027'?'2027-01':now.slice(0,7),col=null,ready=false;
+const timers={},busy={},dirty={};
+const get=k=>D[k]||{h:{},m:null,j:'',p:[]};
+function edit(k,fn){const o=JSON.parse(JSON.stringify(get(k)));fn(o);D[k]=o;dirty[k]=1;clearTimeout(timers[k]);timers[k]=setTimeout(()=>save(k),500)}
+async function save(k){
+ if(busy[k])return;busy[k]=1;
+ try{while(dirty[k]){dirty[k]=0;
+  if(col)await col.doc(k).set(D[k]);else localStorage.setItem('plan27',JSON.stringify(D));}
+  $('note').textContent=col?'':'Saved on this device only.';
+ }catch(e){dirty[k]=1;$('note').textContent='Not saved yet. Keep this page open; it will retry.';setTimeout(()=>save(k),5000)}
+ busy[k]=0;
+}
+const rows=(arr,kind,check)=>arr.map(t=>`<div class="row">${check?`<input type="checkbox" aria-label="Done" data-c="${kind}" data-id="${t.id}" ${check(t)?'checked':''}>`:''}<input type="text" aria-label="Edit" class="${kind=='todos'&&t.d?'done':''}" value="${esc(t.n)}" data-e="${kind}" data-id="${t.id}"><button data-x="${kind}" data-id="${t.id}" aria-label="Delete">✕</button></div>`).join('');
+const adder=(kind,label)=>`<div class="row"><input type="text" id="new-${kind}" data-new="${kind}" placeholder="${label}"><button data-add="${kind}">Add</button></div>`;
+const V={
+Today(){const M=D.main,d=get(day);return `<h1>Hello, ${esc(M.name||'you')}</h1><p>${fmt(day)}</p>${day!=now?'<button data-go="today">Back to today</button>':''}
+${bloom(d)}<div class="grid"><section class="card"><h2>To-do</h2>${rows(M.todos,'todos',t=>t.d)}${adder('todos','New to-do')}</section>
+<section class="card"><h2>Habits</h2>${rows(M.habits,'habits',t=>d.h[t.id])}${adder('habits','New habit')}</section>
+<section class="card"><h2>Mood</h2><div class="moods">${MOODS.map((m,i)=>`<button data-mood="${i}" class="${d.m===i?'on':''}" aria-pressed="${d.m===i}"><i style="background:${m[1]}"></i>${m[0]}</button>`).join('')}</div></section>
+<section class="card"><h2>Water</h2><button class="glass" data-w="1" aria-label="Add one drink"><span style="height:${(d.w||0)*12.5}%"></span></button><p style="text-align:center">${d.w||0} of 8 taps, ${(d.w||0)*.5} of 4 liters</p><div style="text-align:center"><button data-w="-1">Undo a tap</button></div></section>
+<section class="card"><h2>Journal</h2><textarea id="j" data-j aria-label="Journal">${esc(d.j)}</textarea></section></div>
+<section class="card"><h2>My word for 2027</h2><input type="text" class="word" data-f="word" aria-label="Word" value="${esc(M.word)}"><p class="mut">Name</p><input type="text" data-f="name" aria-label="Name" value="${esc(M.name)}"></section>`},
+Goals(){const g=D.main.goals,t=g.length?Math.round(g.reduce((s,x)=>s+x.p,0)/g.length):0;return `<h1>Goals</h1><section class="card"><div class="big">${t}%</div><p>total progress</p></section><div class="grid">${g.map(x=>`<section class="card">${rows([x],'goals')}<div class="bar"><div style="width:${x.p}%"></div></div><div class="row"><button data-p="-10" data-id="${x.id}" aria-label="Less">−</button><strong class="num">${x.p}%</strong><button data-p="10" data-id="${x.id}" aria-label="More">+</button></div></section>`).join('')}</div><section class="card">${adder('goals','New goal')}</section>`},
+Calendar(){const f=at(month+'-01'),n=new Date(f.getFullYear(),f.getMonth()+1,0).getDate();let c=['Mo','Tu','We','Th','Fr','Sa','Su'].map(x=>`<b class="mut">${x}</b>`).join('')+'<span></span>'.repeat((f.getDay()+6)%7);
+for(let i=1;i<=n;i++){const k=month+'-'+String(i).padStart(2,'0');c+=`<button data-d="${k}" class="${k==sel?'on':''}">${i}${get(k).p.map(p=>`<small>${esc(p.n)}</small>`).join('')}</button>`}
+return `<h1>${fmt(month+'-01',{month:'long',year:'numeric'})}</h1><section class="card"><div class="row"><button data-mo="-1">Previous</button><button data-mo="1">Next</button></div><div class="cal">${c}</div></section>${sel?`<section class="card" id="plans"><h2>${fmt(sel)}</h2>${rows(get(sel).p,'plans')}${adder('plans','New plan')}</section>`:'<p class="mut">Tap a day to add, change or remove a plan.</p>'}`},
+Year(){let h='';for(let m=0;m<12;m++){const n=new Date(2027,m+1,0).getDate();h+=`<div class="yr"><span>${new Date(2027,m).toLocaleString('en-GB',{month:'short'})}</span>`;
+for(let i=1;i<=n;i++){const k=iso(new Date(2027,m,i)),x=get(k).m;h+=`<button class="dot" data-open="${k}" aria-label="${fmt(k)}${x!=null?', '+MOODS[x][0]:''}" style="${x!=null?'background:'+MOODS[x][1]:''}"></button>`}h+='</div>'}
+return `<h1>2027</h1><p>Tap a dot to open that day.</p><section class="card">${h}</section><p class="row" style="flex-wrap:wrap;margin-top:12px">${MOODS.map(m=>`<i class="dot" style="width:14px;background:${m[1]}"></i>${m[0]}`).join(' ')}</p>`},
+Money(){return `<h1>Money</h1><section class="card"><div class="row"><button data-mm="-1">Previous</button><button data-mm="1">Next</button></div><h2>${fmt(mm+'-01',{month:'long',year:'numeric'})}</h2><div class="lid"></div><div class="jar"><span id="fill" style="height:${pct()}%"></span></div><div id="sum" style="text-align:center">${sum()}</div></section><section class="card"><h2>Monthly savings goal</h2><input type="text" inputmode="decimal" data-f="target" aria-label="Monthly goal" value="${esc(D.main.target??'25000')}"></section><section class="card"><h2>Money saved this month</h2>${rows(saved(),'money')}${adder('money','Amount saved')}</section>`},
+'Vision board'(){return `<h1>Vision board</h1><p>Drag a photo to move it.</p>${assets?'<label class="card pick">Upload photos<input type="file" id="file" accept="image/*" multiple></label>':'<p class="card">Photo uploads aren’t available in this view. Open the planner while signed in.</p>'}<div class="card" id="board">${pics().map(p=>`<figure data-id="${p.id}" style="left:${p.x}%;top:${p.y}%;width:${p.w}%"><img src="/_blob/${esc(p.a)}" alt="${esc(p.c||'Vision photo')}" draggable="false"><input type="text" data-cap="${p.id}" value="${esc(p.c)}" placeholder="Caption" aria-label="Caption"><div><button data-ph="-" aria-label="Smaller">−</button><button data-ph="+" aria-label="Bigger">+</button><button data-ph="x" aria-label="Delete">✕</button></div></figure>`).join('')}</div>`}};
+let assets=null,drag=null;
+const pics=()=>D.board?.items||[];
+const board=fn=>edit('board',o=>{o.items=o.items||[];fn(o.items)});
+async function upload(files){
+ for(const f of files){try{$('note').textContent='Uploading…';
+  const img=await createImageBitmap(f),k=Math.min(1,1200/Math.max(img.width,img.height)),c=document.createElement('canvas');
+  c.width=img.width*k;c.height=img.height*k;c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+  const up=await assets.upload(await new Promise(r=>c.toBlob(r,'image/jpeg',.85)));
+  board(a=>a.push({id:uid(),a:up.id,x:(a.length*7)%55,y:(a.length*11)%60,w:40,c:''}));$('note').textContent='';draw();
+ }catch(e){$('note').textContent='That photo didn’t upload. Try a JPG or PNG.'}}}
+document.addEventListener('change',e=>{if(e.target.id=='file')upload([...e.target.files])});
+function photo(b){const id=b.closest('figure').dataset.id,op=b.dataset.ph;
+ if(op=='x'){if(b.textContent!='Delete?'){b.textContent='Delete?';return}
+  const p=pics().find(t=>t.id==id);board(a=>a.splice(a.findIndex(t=>t.id==id),1));assets?.delete(p.a).catch(()=>{})}
+ else board(a=>{const p=a.find(t=>t.id==id);p.w=Math.max(20,Math.min(90,p.w+(op=='+'?8:-8)))});
+ draw()}
+document.addEventListener('pointerdown',e=>{if(!e.target.matches('#board img'))return;const el=e.target.parentElement,box=$('board').getBoundingClientRect(),f=el.getBoundingClientRect();
+ drag={el,box,dx:e.clientX-f.left,dy:e.clientY-f.top};e.target.setPointerCapture(e.pointerId)});
+document.addEventListener('pointermove',e=>{if(!drag)return;const{el,box,dx,dy}=drag,cl=(v,m)=>Math.max(0,Math.min(m,v));
+ drag.x=cl((e.clientX-box.left-dx)/box.width*100,100-el.offsetWidth/box.width*100);
+ drag.y=cl((e.clientY-box.top-dy)/box.height*100,100-el.offsetHeight/box.height*100);
+ el.style.left=drag.x+'%';el.style.top=drag.y+'%'});
+function drop(){if(!drag)return;const{el,x,y}=drag;drag=null;if(x==null)return;
+ board(a=>{const i=a.findIndex(t=>t.id==el.dataset.id),[p]=a.splice(i,1);p.x=x;p.y=y;a.push(p)});draw()}
+document.addEventListener('pointerup',drop);document.addEventListener('pointercancel',drop);
+let mm=now.slice(0,7);
+const num=s=>{const v=parseFloat(String(s).replace(/,/g,''))||0;return /k/i.test(s)?v*1000:v};
+const saved=()=>(D.main.money||[]).filter(x=>x.mo==mm);
+const total=()=>saved().reduce((a,x)=>a+num(x.n),0),goal=()=>num(D.main.target??'25000');
+const pct=()=>goal()>0?Math.min(100,Math.max(0,total()/goal()*100)):0;
+const sum=()=>`<span class="num">${total().toLocaleString('en-IN')}</span><p>of ${goal().toLocaleString('en-IN')} (${Math.round(pct())}%)</p>`;
+function bloom(d){const H=D.main.habits,f=(H.filter(h=>d.h[h.id]).length+(d.w||0)/8)/(H.length+1),lit=Math.round(f*12);
+return `<section class="card bloom"><svg viewBox="-60 -60 120 120" aria-hidden="true">${Array.from({length:12},(_,i)=>`<ellipse cy="-34" rx="11" ry="22" transform="rotate(${i*30})" fill="${i<lit?'#ff9cc6':'#ffffff26'}"/>`).join('')}<circle r="18" fill="#ffd76a"/><path d="M-8 3q8 9 16 0" fill="none" stroke="#5c0f2e" stroke-width="2.5" stroke-linecap="round"/><circle cx="-6" cy="-5" r="2.5" fill="#5c0f2e"/><circle cx="6" cy="-5" r="2.5" fill="#5c0f2e"/></svg><div><h2>Your day in bloom</h2><span class="num">${Math.round(f*100)}%</span><p>${f>=1?'Full bloom!':'Tick habits and drink water to open the petals.'}</p></div></section>`}
+let last,dark=false;
+try{dark=!!localStorage.getItem('dark27')}catch(e){}
+function confetti(){for(let i=0;i<90;i++){const c=document.createElement('i');c.className='bit';c.style.cssText=`left:${Math.random()*100}%;background:${['#fff','#ffb3d1','#ff5c9d','#ffd76a'][i%4]};animation-delay:${Math.random()*.6}s`;document.body.append(c);setTimeout(()=>c.remove(),3200)}}
+function draw(){if(!ready||drag)return;$('page').classList.toggle('fade',view!==last);last=view;document.body.classList.toggle('pastel',view=='Today'&&!dark);document.body.classList.toggle('dark',dark);$('nav').innerHTML=Object.keys(V).map(v=>`<button data-v="${v}" class="${v==view?'on':''}">${v}</button>`).join('')+`<button data-dark="1" aria-pressed="${dark}">${dark?'☀️ Light mode':'🌙 Dark mode'}</button>`;$('page').innerHTML=V[view]()}
+const listOf=(kind,fn)=>kind=='plans'?edit(sel,o=>fn(o.p,o,'p')):edit('main',o=>fn(o[kind]||=[],o,kind));
+function add(kind){const i=$('new-'+kind),n=i.value.trim();if(!n)return;listOf(kind,a=>a.push({id:uid(),n,p:0,d:false,mo:mm}));draw();$('new-'+kind).focus()}
+document.addEventListener('click',e=>{const b=e.target.closest('button');$('nav').classList.toggle('open',b?.id=='menu');if(!b||b.id=='menu')return;const s=b.dataset;
+if(s.v){view=s.v;if(view=='Today')day=now}
+else if(s.go)day=now;
+else if(s.add)return add(s.add);
+else if(s.x)listOf(s.x,(a,o,key)=>o[key]=a.filter(t=>t.id!=s.id));
+else if(s.p)edit('main',o=>{const g=o.goals.find(t=>t.id==s.id);g.p=Math.max(0,Math.min(100,g.p+ +s.p))});
+else if(s.w)edit(day,o=>o.w=Math.max(0,Math.min(8,(o.w||0)+ +s.w)));
+else if(s.mm){const d=at(mm+'-01');d.setMonth(d.getMonth()+ +s.mm);mm=iso(d).slice(0,7)}
+else if(s.ph)return photo(b);
+else if(s.dark){dark=!dark;try{localStorage.setItem('dark27',dark?'1':'')}catch(e){}}
+else if(s.mood)edit(day,o=>o.m=o.m===+s.mood?null:+s.mood);
+else if(s.mo){const d=at(month+'-01');d.setMonth(d.getMonth()+ +s.mo);month=iso(d).slice(0,7);sel=null}
+else if(s.d)sel=s.d;
+else if(s.open){day=s.open;view='Today'}
+draw();if(s.d)$('plans').scrollIntoView({block:'nearest'})});
+document.addEventListener('input',e=>{const t=e.target,s=t.dataset;
+if(s.e)listOf(s.e,a=>a.find(x=>x.id==s.id).n=t.value);
+else if(s.f)edit('main',o=>o[s.f]=t.value);
+else if(s.cap)board(a=>a.find(x=>x.id==s.cap).c=t.value);
+else if('j' in s)edit(day,o=>o.j=t.value);
+if(view=='Money'&&(s.e||s.f)){$('fill').style.height=pct()+'%';$('sum').innerHTML=sum()}});
+document.addEventListener('change',e=>{const s=e.target.dataset,v=e.target.checked;if(!s.c)return;
+if(s.c=='todos')edit('main',o=>o.todos.find(x=>x.id==s.id).d=v);else edit(day,o=>o.h[s.id]=v);draw();
+if(v){document.querySelector(`[data-c="${s.c}"][data-id="${s.id}"]`)?.classList.add('pop');if(s.c=='todos'&&D.main.todos.every(x=>x.d))confetti()}});
+document.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.dataset.new)add(e.target.dataset.new)});
+function local(){try{Object.assign(D,JSON.parse(localStorage.getItem('plan27')))}catch(e){}ready=true;$('note').textContent='Saved on this device only.';draw()}
+(async()=>{
+ if(window.claude)claude.use('assets').then(a=>{assets=a;if(view=='Vision board')draw()});
+ const db=window.claude?await claude.use('db'):null,user=db?await claude.use('user'):null;
+ const id=user?await user.id():null;
+ if(!id)return local();
+ col=db.collection('data/users/'+id);
+ const slow=setTimeout(()=>$('note').textContent='Still loading. Check your connection.',10000);
+ col.onSnapshot(q=>{
+  if(!ready&&q.metadata?.fromCache&&!q.docs.length)return;
+  clearTimeout(slow);
+  q.docs.forEach(s=>{if(!dirty[s.id]&&!busy[s.id])D[s.id]=JSON.parse(JSON.stringify(s.data()))});
+  const first=!ready;ready=true;if(first)$('note').textContent='';
+  if(first||!document.activeElement.matches('input[type=text],textarea'))draw();
+ },()=>{clearTimeout(slow);$('note').textContent='Couldn’t load your saved planner. Reopen the page to try again.'});
+})();
+</script></body></html>
