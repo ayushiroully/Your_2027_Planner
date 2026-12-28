@@ -3,6 +3,8 @@ A digital planner to log your habits, tasks, mood and also water intake, being h
 
 ## Features
 
+- **Your Name:** Edit with your name
+- **Word of the year:** Choose your word of the year or Day.
 - **Today:** to-do list, daily habits, water tracker (8 × 500 ml), mood picker and journal
 - **Goals:** progress bars with a total score
 - **Calendar:** add, edit and delete plans
